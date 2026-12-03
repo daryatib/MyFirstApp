@@ -39,6 +39,7 @@ fun AppDetailsScreen(
                     content = currentState,
                     onBackClick = onBackClick,
                     onShareClick = onShareClick,
+                    onWishlistClick = viewModel::toggleWishlist,
                     onInstallClick = viewModel::onInstallClick, // Кнопка теперь работает!
                     onReadMoreClick = onReadMoreClick,
                     onDeveloperClick = onDeveloperClick,

@@ -15,6 +15,7 @@ sealed interface AppDetailsState {
     data class Content(
         val appDetails: AppDetails,
         val similarApps: List<SimilarApp>,
+        val isInWishlist: Boolean = appDetails.isInWishlist,
         val descriptionCollapsed: Boolean = false,
         val installState: InstallState = InstallState.NotInstalled
     ) : AppDetailsState

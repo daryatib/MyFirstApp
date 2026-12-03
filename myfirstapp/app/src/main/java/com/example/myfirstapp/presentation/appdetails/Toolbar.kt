@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -17,6 +19,8 @@ import com.example.myfirstapp.ui.theme.MyFirstAppTheme
 internal fun Toolbar(
     onBackClick: () -> Unit,
     onShareClick: () -> Unit,
+    isInWishlist: Boolean,
+    onWishlistClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Row(
@@ -31,12 +35,21 @@ internal fun Toolbar(
                 tint = MaterialTheme.colorScheme.primary,
             )
         }
-        IconButton(onClick = onShareClick) {
-            Icon(
-                imageVector = Icons.Default.Share,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-            )
+        Row {
+            IconButton(onClick = onWishlistClick) {
+                Icon(
+                    imageVector = if (isInWishlist) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder,
+                    contentDescription = if (isInWishlist) "Убрать из избранного" else "Добавить в избранное",
+                    tint = MaterialTheme.colorScheme.primary,
+                )
+            }
+            IconButton(onClick = onShareClick) {
+                Icon(
+                    imageVector = Icons.Default.Share,
+                    contentDescription = "Поделиться",
+                    tint = MaterialTheme.colorScheme.primary,
+                )
+            }
         }
     }
 }
@@ -48,6 +61,8 @@ private fun Preview() {
         Toolbar(
             onBackClick = {},
             onShareClick = {},
+            isInWishlist = false,
+            onWishlistClick = {},
         )
     }
 }

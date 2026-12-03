@@ -10,7 +10,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.example.myfirstapp.presentation.applist.AppListViewModel
 
 @Composable
-fun AppNavigation() {
+fun AppDetailsNavigation() {
     val navController = rememberNavController()
 
     NavHost(navController = navController, startDestination = "app_list") {

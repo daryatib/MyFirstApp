@@ -55,6 +55,11 @@ dependencies {
     implementation(libs.material)
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.0")
 
+    // Room: локальная база данных для сохранения избранного
+    implementation("androidx.room:room-runtime:2.7.2")
+    implementation("androidx.room:room-ktx:2.7.2")
+    ksp("androidx.room:room-compiler:2.7.2")
+
     // Иконки и картинки
     implementation("androidx.compose.material:material-icons-extended")
     implementation("io.coil-kt:coil-compose:2.7.0")
@@ -79,4 +84,13 @@ dependencies {
 
     // Retrofit with Kotlin serialization Converter
     implementation("com.squareup.retrofit2:converter-kotlinx-serialization:2.11.0")
+
+    // JUnit
+    testImplementation("junit:junit:4.13.2")
+    // MockK
+    testImplementation("io.mockk:mockk:1.13.8")
+    // Coroutines Test (для тестов с Flow)
+    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.7.3")
+    // Truth (для красивых проверок)
+    testImplementation("com.google.truth:truth:1.1.5")
 }
